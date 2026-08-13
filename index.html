@@ -1,0 +1,2469 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mendoan Egg Roll — Rasa Desa, Untuk Semua</title>
+    <meta name="description" content="Mendoan Egg Roll — cita rasa pedesaan Indonesia yang digulung menjadi bentuk baru, dibuat untuk semua orang.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        :root {
+            --cream: #f5eedc;
+            --cream-dark: #e8dabd;
+            --paper: #fffbf2;
+
+            --soil: #6e4a2e;
+            --soil-dark: #33241a;
+
+            --sawah: #54633c;
+            --sawah-dark: #3a4628;
+
+            --turmeric: #c1872f;
+            --turmeric-light: #e0ad5f;
+
+            --ink: #241c15;
+            --ink-soft: #5b5142;
+        }
+
+        .container {
+            width: min(1180px, 90%);
+            margin: auto;
+        }
+
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--turmeric);
+            margin-bottom: 26px;
+            font-weight: 600;
+        }
+
+        .gold {
+            color: var(--turmeric);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--turmeric);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                animation-duration: .001ms !important;
+                transition-duration: .001ms !important;
+            }
+        }
+
+
+        /* =========================================
+           TEXTURE
+        ========================================= */
+
+        .weave {
+            background-image:
+                repeating-linear-gradient(
+                    55deg,
+                    rgba(255,251,242,.16) 0 2px,
+                    transparent 2px 11px
+                ),
+                repeating-linear-gradient(
+                    -55deg,
+                    rgba(0,0,0,.20) 0 2px,
+                    transparent 2px 11px
+                );
+        }
+
+        .weave-thin {
+            height: 10px;
+
+            background-color: var(--soil-dark);
+
+            background-image:
+                repeating-linear-gradient(
+                    55deg,
+                    rgba(255,251,242,.18) 0 2px,
+                    transparent 2px 9px
+                ),
+                repeating-linear-gradient(
+                    -55deg,
+                    rgba(0,0,0,.22) 0 2px,
+                    transparent 2px 9px
+                );
+        }
+
+
+        /* =========================================
+           REVEAL
+        ========================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+
+            padding: 26px 5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            z-index: 1000;
+
+            transition: all .4s ease;
+        }
+
+        nav.scrolled {
+            padding: 16px 5%;
+
+            background: rgba(245,238,220,.94);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom:
+                1px solid rgba(110,74,46,.15);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+
+            border-radius: 50%;
+
+            background: var(--soil);
+
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .logo-mark:before {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            border-radius: 50%;
+
+            background:
+                repeating-conic-gradient(
+                    from 0deg,
+                    var(--turmeric) 0 10deg,
+                    transparent 10deg 20deg
+                );
+
+            opacity: .8;
+        }
+
+        .logo span {
+            color: var(--turmeric);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+
+            list-style: none;
+
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+
+            width: 0;
+            height: 1px;
+
+            background: var(--turmeric);
+
+            transition: .3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+/* =========================================
+   HERO — MENYATU DENGAN FOTO
+========================================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 5% 90px;
+
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+
+    gap: 40px;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+    /*
+       Warna dibuat seperti transisi
+       dari krem → cokelat → hijau.
+    */
+    background:
+        radial-gradient(
+            circle at 82% 45%,
+            rgba(193,135,47,.18),
+            transparent 28%
+        ),
+        linear-gradient(
+            100deg,
+            var(--cream) 0%,
+            #f3e8d0 42%,
+            #d8c49d 70%,
+            #b59a6d 100%
+        );
+}
+
+
+/* cahaya lembut di belakang foto */
+
+.hero:before {
+    content: "";
+
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    border-radius: 50%;
+
+    right: -250px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(84,99,60,.30) 0%,
+            rgba(193,135,47,.16) 35%,
+            transparent 70%
+        );
+
+    filter: blur(15px);
+
+    z-index: 0;
+}
+
+
+/* tekstur tipis agar lebih natural */
+
+.hero:after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            rgba(255,255,255,.025) 0 1px,
+            transparent 1px 8px
+        );
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+
+/* tulisan */
+
+.eyebrow {
+    color: var(--sawah);
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 26px;
+
+    font-weight: 700;
+}
+
+
+.hero h1 {
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size:
+        clamp(58px,7.4vw,105px);
+
+    line-height: .88;
+
+    font-weight: 500;
+
+    letter-spacing: -2px;
+
+    text-shadow:
+        0 2px 1px rgba(255,255,255,.25);
+}
+
+
+.hero h1 em {
+    font-style: italic;
+
+    color: var(--soil);
+}
+
+
+.hero-tagline {
+    margin-top: 26px;
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 22px;
+
+    font-style: italic;
+
+    color: var(--soil-dark);
+}
+
+
+.hero-description {
+    max-width: 460px;
+
+    margin-top: 22px;
+
+    color: var(--ink-soft);
+
+    font-size: 14.5px;
+
+    line-height: 1.9;
+}
+
+
+.hero-buttons {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 38px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   FOTO HERO
+========================================= */
+
+.hero-visual {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+.hero-frame {
+    position: relative;
+
+    width: min(520px, 100%);
+
+    padding: 10px;
+
+    /*
+       Frame tidak lagi putih terang.
+       Warnanya mengikuti warna foto.
+    */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,251,242,.75),
+            rgba(193,135,47,.35)
+        );
+
+    box-shadow:
+        0 35px 80px
+        rgba(51,36,26,.30);
+
+    transform: rotate(1deg);
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+}
+
+
+.hero-frame:hover {
+    transform:
+        rotate(0deg)
+        translateY(-6px);
+
+    box-shadow:
+        0 40px 90px
+        rgba(51,36,26,.35);
+}
+
+
+/*
+   garis anyaman atas
+*/
+
+.hero-frame .weave-thin {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 3;
+
+    opacity: .8;
+}
+
+
+.hero-photo-wrap {
+    position: relative;
+
+    aspect-ratio: 4/5;
+
+    overflow: hidden;
+
+    /*
+       Sudut sedikit membulat
+       agar foto terasa menyatu.
+    */
+    border-radius: 2px;
+}
+
+
+.hero-photo-wrap:after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    /*
+       Overlay sangat tipis
+       mengambil warna tema.
+    */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(110,74,46,.06),
+            transparent 45%,
+            rgba(58,70,40,.10)
+        );
+
+    pointer-events: none;
+}
+
+
+.hero-photo-wrap img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transform: scale(1.015);
+
+    transition:
+        transform 1s ease;
+}
+
+
+.hero-frame:hover
+.hero-photo-wrap img {
+    transform: scale(1.04);
+}
+
+
+/* =========================================
+   BADGE
+========================================= */
+
+.hero-badge {
+    position: absolute;
+
+    bottom: -20px;
+    left: -25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--turmeric),
+            #a86f25
+        );
+
+    color: var(--paper);
+
+    width: 96px;
+    height: 96px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 13px;
+
+    line-height: 1.25;
+
+    font-weight: 600;
+
+    box-shadow:
+        10px 12px 25px
+        rgba(51,36,26,.30);
+
+    transform: rotate(-8deg);
+
+    z-index: 5;
+}
+
+        /* =========================================
+           STORY
+        ========================================= */
+
+        .story {
+            background: var(--sawah-dark);
+
+            color: var(--paper);
+
+            padding: 140px 5%;
+
+            position: relative;
+        }
+
+        .story-grid {
+            width: min(1180px,90%);
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 90px;
+
+            align-items: center;
+        }
+
+        .story h2 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(52px,6vw,90px);
+
+            line-height: .9;
+
+            font-weight: 400;
+        }
+
+        .story h2 em {
+            color: var(--turmeric-light);
+            font-style: italic;
+        }
+
+        .story-text {
+            color:
+                rgba(255,251,242,.78);
+
+            font-size: 14px;
+
+            line-height: 1.95;
+        }
+
+        .story-text p+p {
+            margin-top: 22px;
+        }
+
+        .story-tag {
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 9px 18px;
+
+            border:
+                1px solid
+                rgba(255,251,242,.35);
+
+            font-size: 10px;
+
+            letter-spacing: 2.5px;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================================
+           FILOSOFI
+           BACKGROUND FOTO
+        ========================================= */
+
+        .values {
+            position: relative;
+
+            padding: 150px 5%;
+
+            color: var(--paper);
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(51,36,26,.92),
+                    rgba(58,70,40,.84)
+                ),
+                url('/images/mendoan-product.jpg')
+                center center / cover no-repeat;
+        }
+
+        .values:before {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(224,173,95,.18),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(84,99,60,.25),
+                    transparent 40%
+                );
+
+            pointer-events: none;
+        }
+
+        .values:after {
+            content: "";
+
+            position: absolute;
+
+            left: 5%;
+            right: 5%;
+
+            top: 45px;
+
+            height: 1px;
+
+            background:
+                rgba(255,251,242,.25);
+        }
+
+        .values-heading {
+            position: relative;
+
+            z-index: 2;
+
+            text-align: center;
+
+            max-width: 800px;
+
+            margin:
+                auto auto 80px;
+        }
+
+        .values-heading .section-label {
+            color:
+                var(--turmeric-light)
+                !important;
+        }
+
+        .values-heading h2 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(48px,6vw,82px);
+
+            font-weight: 400;
+
+            line-height: .9;
+
+            color: var(--paper);
+        }
+
+        .values-heading h2 em {
+            color: var(--turmeric-light);
+
+            font-style: italic;
+        }
+
+        .values-grid {
+            position: relative;
+
+            z-index: 2;
+
+            width: min(1050px,90%);
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 22px;
+        }
+
+        .value {
+            min-height: 280px;
+
+            padding: 38px 34px;
+
+            background:
+                rgba(255,251,242,.10);
+
+            border:
+                1px solid
+                rgba(255,251,242,.25);
+
+            border-top:
+                3px solid
+                var(--turmeric-light);
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter:
+                blur(8px);
+
+            transition:
+                transform .4s ease,
+                background .4s ease,
+                border-color .4s ease;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .value:before {
+            content: "";
+
+            position: absolute;
+
+            width: 120px;
+            height: 120px;
+
+            right: -50px;
+            bottom: -50px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(224,173,95,.12);
+        }
+
+        .value:hover {
+            transform: translateY(-10px);
+
+            background:
+                rgba(255,251,242,.18);
+
+            border-color:
+                rgba(224,173,95,.65);
+        }
+
+        .value-number {
+            position: relative;
+
+            z-index: 1;
+
+            color: var(--turmeric-light);
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            font-weight: 700;
+        }
+
+        .value h3 {
+            position: relative;
+
+            z-index: 1;
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 38px;
+
+            font-weight: 500;
+
+            margin-top: 65px;
+
+            color: var(--paper);
+        }
+
+        .value p {
+            position: relative;
+
+            z-index: 1;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            margin-top: 10px;
+
+            color:
+                rgba(255,251,242,.78);
+        }
+
+
+        /* =========================================
+           COLLECTION
+        ========================================= */
+
+        .collection {
+            background: var(--cream-dark);
+
+            padding: 130px 5%;
+        }
+
+        .collection-header {
+            width: min(1180px,90%);
+
+            margin:
+                auto auto 70px;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: end;
+
+            gap: 30px;
+
+            flex-wrap: wrap;
+        }
+
+        .collection-header h2 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(52px,7vw,95px);
+
+            line-height: .85;
+
+            font-weight: 400;
+        }
+
+        .collection-note {
+            max-width: 300px;
+
+            color: var(--ink-soft);
+
+            font-size: 12.5px;
+
+            line-height: 1.8;
+        }
+
+        .products {
+            width: min(1180px,90%);
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 20px;
+        }
+
+        .product {
+            background: var(--paper);
+
+            padding: 28px;
+
+            min-height: 480px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            transition: .5s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 25px 50px
+                rgba(51,36,26,.16);
+        }
+
+        .product-number {
+            font-size: 9px;
+
+            letter-spacing: 3px;
+
+            color: var(--ink-soft);
+
+            font-weight: 700;
+        }
+
+        .basket-ring {
+            width: 210px;
+            height: 210px;
+
+            margin: 20px auto;
+
+            border-radius: 50%;
+
+            padding: 9px;
+
+            background:
+                repeating-conic-gradient(
+                    from 0deg,
+                    var(--soil) 0 9deg,
+                    var(--cream-dark) 9deg 18deg
+                );
+        }
+
+        .food-image {
+            width: 100%;
+            height: 100%;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .product h3 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 36px;
+
+            font-weight: 500;
+        }
+
+        .product p {
+            color: var(--ink-soft);
+
+            font-size: 12px;
+
+            margin-top: 6px;
+        }
+
+        .price {
+            color: var(--soil);
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            margin-top: 18px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           EVOLUTION
+        ========================================= */
+
+        .evolution {
+            background: var(--soil-dark);
+
+            color: var(--paper);
+
+            padding: 140px 5%;
+        }
+
+        .evolution-header {
+            width: min(1180px,90%);
+
+            margin: auto;
+        }
+
+        .evolution-header h2 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(52px,7vw,95px);
+
+            font-weight: 400;
+
+            line-height: .85;
+        }
+
+        .timeline {
+            width: min(1050px,90%);
+
+            margin: 90px auto 0;
+
+            border-top:
+                1px solid
+                rgba(255,251,242,.2);
+        }
+
+        .timeline-item {
+            display: grid;
+
+            grid-template-columns:
+                150px 1fr;
+
+            gap: 50px;
+
+            padding: 42px 0;
+
+            border-bottom:
+                1px solid
+                rgba(255,251,242,.2);
+        }
+
+        .timeline-year {
+            color:
+                var(--turmeric-light);
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            font-weight: 700;
+        }
+
+        .timeline h3 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 42px;
+
+            font-weight: 400;
+        }
+
+        .timeline p {
+            color:
+                rgba(255,251,242,.55);
+
+            font-size: 12px;
+
+            margin-top: 7px;
+        }
+
+
+        /* =========================================
+           LOCATION
+        ========================================= */
+
+        .location {
+            background: var(--cream);
+
+            padding: 140px 5%;
+        }
+
+        .location-grid {
+            width: min(1180px,90%);
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                .8fr 1.2fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .location-content .section-label {
+            color: var(--soil);
+        }
+
+        .location-content h2 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(52px,6vw,88px);
+
+            line-height: .85;
+
+            font-weight: 400;
+
+            margin-bottom: 32px;
+        }
+
+        .location-content h2 em {
+            color: var(--sawah);
+
+            font-style: italic;
+        }
+
+        .location-description {
+            color: var(--ink-soft);
+
+            font-size: 13px;
+
+            line-height: 1.95;
+
+            max-width: 420px;
+
+            margin-bottom: 28px;
+        }
+
+        .location-address {
+            border-left:
+                2px solid
+                var(--turmeric);
+
+            padding-left: 20px;
+
+            margin-bottom: 32px;
+        }
+
+        .location-address strong {
+            display: block;
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 24px;
+
+            margin-bottom: 5px;
+        }
+
+        .location-address span {
+            color: var(--ink-soft);
+
+            font-size: 12px;
+        }
+
+        .map-wrapper {
+            position: relative;
+
+            height: 500px;
+
+            overflow: hidden;
+
+            background: var(--cream-dark);
+
+            box-shadow:
+                18px 22px 55px
+                rgba(51,36,26,.18);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+
+            border: 0;
+
+            filter:
+                saturate(.7)
+                sepia(.1);
+        }
+
+        .map-overlay {
+            position: absolute;
+
+            left: 22px;
+            bottom: 22px;
+
+            padding: 16px 20px;
+
+            background:
+                rgba(255,251,242,.95);
+
+            backdrop-filter:
+                blur(10px);
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,.12);
+        }
+
+        .map-overlay small {
+            display: block;
+
+            color: var(--soil);
+
+            font-size: 8px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 5px;
+
+            font-weight: 700;
+        }
+
+        .map-overlay strong {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 21px;
+        }
+
+        .map-button {
+            display: inline-block;
+
+            margin-top: 22px;
+
+            padding: 15px 24px;
+
+            background: var(--sawah);
+
+            color: var(--paper);
+
+            font-size: 9px;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            transition: .3s;
+
+            font-weight: 700;
+        }
+
+        .map-button:hover {
+            background: var(--soil);
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================================
+           MANIFESTO
+        ========================================= */
+
+        .manifesto {
+            min-height: 65vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 100px 5%;
+        }
+
+        .manifesto h2 {
+            max-width: 980px;
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(42px,5.6vw,76px);
+
+            line-height: 1;
+
+            font-weight: 400;
+        }
+
+        .manifesto em {
+            color: var(--soil);
+
+            font-style: italic;
+        }
+
+
+        /* =========================================
+           CTA
+        ========================================= */
+
+        .cta {
+            background: var(--sawah-dark);
+
+            color: var(--paper);
+
+            min-height: 60vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 100px 5%;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .cta h2 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(50px,8vw,110px);
+
+            line-height: .85;
+
+            font-weight: 400;
+        }
+
+        .cta h2 span {
+            color: var(--turmeric-light);
+
+            font-style: italic;
+        }
+
+        .cta p {
+            margin-top: 20px;
+
+            color:
+                rgba(255,251,242,.7);
+
+            font-size: 13px;
+
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+
+            margin-top: 42px;
+
+            padding: 18px 40px;
+
+            border:
+                1px solid
+                rgba(255,251,242,.5);
+
+            color: var(--paper);
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            transition: .3s;
+
+            font-weight: 700;
+        }
+
+        .cta-button:hover {
+            background: var(--paper);
+
+            color: var(--sawah-dark);
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            background: var(--soil-dark);
+
+            color: var(--paper);
+
+            padding: 44px 5% 0;
+        }
+
+        .footer-inner {
+            width: min(1180px,90%);
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding-bottom: 36px;
+
+            flex-wrap: wrap;
+
+            gap: 16px;
+        }
+
+        .footer-logo {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 24px;
+
+            letter-spacing: 3px;
+        }
+
+        .footer-copy {
+            color: #a9977f;
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width:900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .story-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+
+                gap: 46px;
+            }
+
+            .values-grid,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-header {
+                display: block;
+            }
+
+            .collection-note {
+                margin-top: 24px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+            }
+
+            .map-wrapper {
+                height: 380px;
+            }
+
+            .values {
+                padding: 110px 5%;
+            }
+
+            .value {
+                min-height: 230px;
+            }
+        }
+
+
+        @media(max-width:600px) {
+
+            .hero {
+                padding-top: 140px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .location {
+                padding: 100px 5%;
+            }
+
+            .map-wrapper {
+                height: 340px;
+            }
+
+            .values-heading {
+                margin-bottom: 50px;
+            }
+
+            .value h3 {
+                margin-top: 45px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav id="navbar">
+
+    <a href="#" class="logo">
+
+        <span class="logo-mark"
+              aria-hidden="true"></span>
+
+        MENDOAN
+        <span> EGG ROLL</span>
+
+    </a>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#story">Cerita</a>
+        </li>
+
+        <li>
+            <a href="#collection">Menu</a>
+        </li>
+
+        <li>
+            <a href="#evolution">Perjalanan</a>
+        </li>
+
+        <li>
+            <a href="#location">Lokasi</a>
+        </li>
+
+        <li>
+            <a href="#contact">Kontak</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Rasa Desa — Untuk Semua
+        </div>
+
+        <h1>
+            Mendoan.
+            <br>
+            <em>Digulung.</em>
+        </h1>
+
+        <p class="hero-tagline">
+            Dari dapur desa, untuk siapa saja.
+        </p>
+
+        <p class="hero-description">
+            Berawal dari cita rasa sederhana khas
+            pedesaan Indonesia, Mendoan Egg Roll
+            menghadirkan cara baru menikmati mendoan —
+            tanpa meninggalkan rasa yang menjadi asalnya,
+            dan terbuka untuk dinikmati siapa pun.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#collection"
+               class="button-primary">
+                Jelajahi Menu
+            </a>
+
+            <a href="#story"
+               class="button-outline">
+                Kisah Kami
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual reveal">
+
+        <div class="hero-frame">
+
+            <div class="weave-thin"
+                 aria-hidden="true"></div>
+
+            <div class="hero-photo-wrap">
+
+                <img
+                    src=" asset('images/utama.jpeg') "
+                    alt="Mendoan Egg Roll">
+
+            </div>
+
+            <div class="hero-badge">
+
+                Asli
+                <br>
+                Rasa
+                <br>
+                Desa
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="weave-thin"
+     aria-hidden="true"></div>
+
+
+<!-- =========================================
+     STORY
+========================================= -->
+
+<section class="story"
+         id="story">
+
+    <div class="story-grid">
+
+        <div class="reveal">
+
+            <div class="section-label"
+                 style="color:var(--turmeric-light);">
+
+                01 — Tentang Kami
+
+            </div>
+
+            <h2>
+                Dari rasa
+                <em>yang sederhana.</em>
+            </h2>
+
+            <span class="story-tag">
+                Milik semua orang
+            </span>
+
+        </div>
+
+
+        <div class="story-text reveal">
+
+            <p>
+                Mendoan adalah bagian dari cerita
+                kuliner Indonesia yang dekat dengan
+                kehidupan sehari-hari.
+            </p>
+
+            <p>
+                Dari dapur sederhana, warung kecil,
+                hingga gerobak di pinggir jalan,
+                rasa mendoan selalu memiliki tempat
+                tersendiri di hati banyak orang —
+                tanpa memandang siapa yang menikmatinya.
+            </p>
+
+            <p>
+                Mendoan Egg Roll lahir dari keinginan
+                untuk membawa rasa tersebut ke dalam
+                bentuk yang lebih modern, dan tetap bisa
+                dijangkau oleh semua orang.
+            </p>
+
+            <p>
+                Bukan untuk mengubah jati dirinya,
+                tetapi untuk membuatnya dikenal oleh
+                lebih banyak orang.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FILOSOFI
+========================================= -->
+
+<section class="values"
+         id="philosophy">
+
+    <div class="values-heading reveal">
+
+        <div class="section-label">
+
+            Filosofi Mendoan Egg Roll
+
+        </div>
+
+        <h2>
+
+            Akar lama.
+            <br>
+
+            <em>Wajah baru.</em>
+
+        </h2>
+
+    </div>
+
+
+    <div class="values-grid">
+
+
+        <div class="value reveal">
+
+            <div class="value-number">
+                01
+            </div>
+
+            <h3>
+                Tradisi
+            </h3>
+
+            <p>
+                Menjaga rasa dan karakter mendoan
+                sebagai bagian dari kuliner Indonesia.
+            </p>
+
+        </div>
+
+
+        <div class="value reveal">
+
+            <div class="value-number">
+                02
+            </div>
+
+            <h3>
+                Kreasi
+            </h3>
+
+            <p>
+                Menghadirkan mendoan dengan bentuk
+                dan pengalaman yang berbeda.
+            </p>
+
+        </div>
+
+
+        <div class="value reveal">
+
+            <div class="value-number">
+                03
+            </div>
+
+            <h3>
+                Untuk Semua
+            </h3>
+
+            <p>
+                Rasa desa yang terbuka dan terjangkau
+                bagi siapa saja, di mana saja.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     COLLECTION
+========================================= -->
+
+<section class="collection"
+         id="collection">
+
+    <div class="collection-header reveal">
+
+        <div>
+
+            <div class="section-label"
+                 style="color:var(--soil);">
+
+                02 — Koleksi
+
+            </div>
+
+            <h2>
+                Rasa
+                <br>
+                Pilihan.
+            </h2>
+
+        </div>
+
+
+        <div class="collection-note">
+
+            Setiap varian dibuat untuk menghadirkan
+            rasa tradisional dengan sentuhan
+            Mendoan Egg Roll — digulung seperti
+            anyaman, dibungkus untuk semua.
+
+        </div>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <article class="product reveal">
+
+            <div class="product-number">
+                01 — ORIGINAL
+            </div>
+
+            <div class="basket-ring">
+
+                <div class="food-image">
+
+                    <img
+                        src= "asset('images/keju.jpeg')" 
+                        alt="Mendoan Egg Roll Original">
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Original
+                </h3>
+
+                <p>
+                    Gurih, hangat, dan sederhana.
+                </p>
+
+                <div class="price">
+                    Rp 15.000
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="product reveal">
+
+            <div class="product-number">
+                02 — SPICY
+            </div>
+
+            <div class="basket-ring">
+
+                <div class="food-image">
+
+                    <img
+                        src=" asset('images/sosis.jpeg')" 
+                        alt="Mendoan Egg Roll Spicy">
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Spicy
+                </h3>
+
+                <p>
+                    Gurih dengan sentuhan pedas.
+                </p>
+
+                <div class="price">
+                    Rp 18.000
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="product reveal">
+
+            <div class="product-number">
+                03 — SIGNATURE
+            </div>
+
+            <div class="basket-ring">
+
+                <div class="food-image">
+
+                    <img
+                        src=" asset('images/ceker.jpeg') "
+                        alt="Mendoan Egg Roll Signature">
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Signature
+                </h3>
+
+                <p>
+                    Kreasi khas dari dapur
+                    Mendoan Egg Roll.
+                </p>
+
+                <div class="price">
+                    Rp 20.000
+                </div>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     EVOLUTION
+========================================= -->
+
+<section class="evolution"
+         id="evolution">
+
+    <div class="evolution-header reveal">
+
+        <div class="section-label"
+             style="color:var(--turmeric-light);">
+
+            03 — Perjalanan
+
+        </div>
+
+        <h2>
+            Dari Gerobak
+            <br>
+            Menjadi
+            <span class="gold">
+                Cerita.
+            </span>
+        </h2>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-year">
+                AWAL
+            </div>
+
+            <div>
+
+                <h3>
+                    Sebuah Gerobak
+                </h3>
+
+                <p>
+                    Semuanya dimulai dari tempat sederhana,
+                    tempat rasa bertemu dengan orang-orang.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-year">
+                IDE
+            </div>
+
+            <div>
+
+                <h3>
+                    Sebuah Kreasi
+                </h3>
+
+                <p>
+                    Bagaimana jika mendoan yang kita kenal
+                    diberi bentuk baru?
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-year">
+                SEKARANG
+            </div>
+
+            <div>
+
+                <h3>
+                    Mendoan Egg Roll
+                </h3>
+
+                <p>
+                    Sebuah interpretasi baru terhadap
+                    rasa tradisional Indonesia,
+                    untuk semua kalangan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-year">
+                MASA DEPAN
+            </div>
+
+            <div>
+
+                <h3>
+                    The Experience
+                </h3>
+
+                <p>
+                    Membangun pengalaman kuliner
+                    yang bisa dikenang oleh siapa saja.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     LOCATION
+========================================= -->
+
+<section class="location"
+         id="location">
+
+    <div class="location-grid">
+
+
+        <div class="location-content reveal">
+
+            <div class="section-label">
+                04 — Visit Us
+            </div>
+
+            <h2>
+                Temukan
+                <br>
+                <em>Kami.</em>
+            </h2>
+
+            <p class="location-description">
+
+                Datang dan rasakan langsung
+                Mendoan Egg Roll dari tempat
+                kami menyajikan rasa dan cerita —
+                terbuka untuk semua.
+
+            </p>
+
+
+            <div class="location-address">
+
+                <strong>
+                    Mendoan Egg Roll
+                </strong>
+
+                <span>
+                    Lokasi penjualan kami
+                </span>
+
+            </div>
+
+
+            <a
+                href="https://maps.app.goo.gl/wkeS3TXyLhdNLGrB9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-button">
+
+                Buka Google Maps
+
+            </a>
+
+        </div>
+
+
+        <div class="map-wrapper reveal">
+
+            <iframe
+                src="https://www.google.com/maps?q=-7.376391,112.607150&z=17&output=embed"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Lokasi Mendoan Egg Roll">
+            </iframe>
+
+
+            <div class="map-overlay">
+
+                <small>
+                    YOUR DESTINATION
+                </small>
+
+                <strong>
+                    Mendoan Egg Roll
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     MANIFESTO
+========================================= -->
+
+<section class="manifesto">
+
+    <h2 class="reveal">
+
+        Kami tidak menciptakan
+        rasa dari nol.
+
+        <br><br>
+
+        Kami mengambil rasa
+        yang sudah
+        <em>dicintai.</em>
+
+        <br><br>
+
+        Lalu menggulungnya menjadi
+        cerita
+        <em>untuk semua.</em>
+
+    </h2>
+
+</section>
+
+
+<div class="weave-thin"
+     aria-hidden="true">
+</div>
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section class="cta"
+         id="contact">
+
+    <div class="reveal">
+
+        <div class="section-label"
+             style="color:var(--turmeric-light);">
+
+            Mendoan Egg Roll
+
+        </div>
+
+
+        <h2>
+
+            Rasa dari
+            <br>
+
+            <span>
+                akar yang sama.
+            </span>
+
+        </h2>
+
+
+        <p>
+            Dibuat dari desa.
+            Terbuka untuk semua.
+        </p>
+
+
+        <a
+            href="https://maps.app.goo.gl/wkeS3TXyLhdNLGrB9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-button">
+
+            Temukan Kami
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div class="footer-logo">
+            MENDOAN EGG ROLL
+        </div>
+
+        <div class="footer-copy">
+            © 2026 MENDOAN EGG ROLL —
+            TRADITION • CRAFT • FOR EVERYONE
+        </div>
+
+    </div>
+
+    <div class="weave-thin"
+         aria-hidden="true">
+    </div>
+
+</footer>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+    const navbar =
+        document.getElementById('navbar');
+
+
+    window.addEventListener(
+        'scroll',
+        function () {
+
+            if (window.scrollY > 60) {
+
+                navbar.classList.add('scrolled');
+
+            } else {
+
+                navbar.classList.remove('scrolled');
+
+            }
+
+        }
+    );
+
+
+    const revealEls =
+        document.querySelectorAll('.reveal');
+
+
+    const observer =
+        new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add('in');
+
+                        observer.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.15
+            }
+
+        );
+
+
+    revealEls.forEach(
+        el => observer.observe(el)
+    );
+
+</script>
+
+
+</body>
+</html>
+
